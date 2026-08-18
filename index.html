@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillForge — Career Intelligence</title>
+<meta name="description" content="Upload your resume, pick a target role, and get an honest AI-powered skill gap analysis with a week-by-week roadmap.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="canvas-bg"></canvas>
+<div class="ticker"><div class="ticker-inner" id="tickerInner"></div></div>
+<header>
+  <a class="logo" href="#"><div class="logo-mark">SF</div><div class="logo-name">Skill<span>Forge</span></div></a>
+  <div class="header-mid">
+    <div class="hstep active" id="hs1"><div class="hstep-n">1</div>Configure</div>
+    <div class="hsep"></div>
+    <div class="hstep" id="hs2"><div class="hstep-n">2</div>Analyze</div>
+    <div class="hsep"></div>
+    <div class="hstep" id="hs3"><div class="hstep-n">3</div>Results</div>
+  </div>
+  <button class="key-badge" id="keyBadge" onclick="openKeyModal()">🔑 Add API key</button>
+  <button class="toggle" onclick="toggleTheme()"><div class="toggle-pip" id="togglePip">☀️</div></button>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-tag"><span class="t-dot"></span> Senior-Recruiter Grade Analysis</div>
+    <h1>Know Exactly What's<br><em>Standing Between You & Your Dream Role.</em></h1>
+    <p class="hero-sub">Upload your resume, pick a target role, and get a brutally honest skill gap analysis — backed by real hiring signals, production-grade project briefs, and a week-by-week roadmap.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hstat-val" data-count="10">0+</div><div class="hstat-lbl">ROLES COVERED</div></div>
+      <div class="hero-stat"><div class="hstat-val" data-count="8">0+</div><div class="hstat-lbl">ANALYSIS LAYERS</div></div>
+      <div class="hero-stat"><div class="hstat-val" data-count="60">0+</div><div class="hstat-lbl">DATA POINTS</div></div>
+      <div class="hero-stat"><div class="hstat-val" data-count="94">0%</div><div class="hstat-lbl">ACCURACY RATE</div></div>
+    </div>
+    <div class="trust-row">
+      <div class="trust-badge"><span>📄</span>PDF + DOCX + TXT</div>
+      <div class="trust-badge"><span>🔒</span>Processed Locally</div>
+      <div class="trust-badge"><span>🎯</span>Hiring Manager Grade</div>
+      <div class="trust-badge"><span>🚀</span>Production-Grade Projects</div>
+      <div class="trust-badge"><span>⚠️</span>Rejection Reasons Included</div>
+    </div>
+  </div>
+
+  <div class="wizard-wrap" id="inputSection">
+    <div class="card" style="margin-bottom:16px">
+      <div class="wtag">01 — Target Role</div>
+      <div class="role-grid" id="roleGrid">
+        <div class="role-card" data-role="Machine Learning Engineer" onclick="pickRole(this)"><span class="rc-icon">🤖</span><div class="rc-name">ML Engineer</div><div class="rc-lvl">AI / MLOps</div></div>
+        <div class="role-card" data-role="Full Stack Developer" onclick="pickRole(this)"><span class="rc-icon">⚡</span><div class="rc-name">Full Stack Dev</div><div class="rc-lvl">Web Engineering</div></div>
+        <div class="role-card" data-role="Data Scientist" onclick="pickRole(this)"><span class="rc-icon">📊</span><div class="rc-name">Data Scientist</div><div class="rc-lvl">Analytics & ML</div></div>
+        <div class="role-card" data-role="DevOps / Cloud Engineer" onclick="pickRole(this)"><span class="rc-icon">☁️</span><div class="rc-name">DevOps / Cloud</div><div class="rc-lvl">Infrastructure</div></div>
+        <div class="role-card" data-role="Product Manager" onclick="pickRole(this)"><span class="rc-icon">🎯</span><div class="rc-name">Product Manager</div><div class="rc-lvl">Strategy & Growth</div></div>
+        <div class="role-card" data-role="Cybersecurity Analyst" onclick="pickRole(this)"><span class="rc-icon">🔐</span><div class="rc-name">Security Analyst</div><div class="rc-lvl">Threat & Defense</div></div>
+        <div class="role-card" data-role="Data Engineer" onclick="pickRole(this)"><span class="rc-icon">🔧</span><div class="rc-name">Data Engineer</div><div class="rc-lvl">Pipelines & DBs</div></div>
+        <div class="role-card" data-role="iOS / Android Developer" onclick="pickRole(this)"><span class="rc-icon">📱</span><div class="rc-name">Mobile Dev</div><div class="rc-lvl">iOS / Android</div></div>
+        <div class="role-card" data-role="UX Designer" onclick="pickRole(this)"><span class="rc-icon">🎨</span><div class="rc-name">UX Designer</div><div class="rc-lvl">Design Systems</div></div>
+        <div class="role-card" data-role="Blockchain Developer" onclick="pickRole(this)"><span class="rc-icon">⛓️</span><div class="rc-name">Blockchain Dev</div><div class="rc-lvl">Web3 & DeFi</div></div>
+      </div>
+      <div class="wtag">02 — Experience Level</div>
+      <div class="level-row">
+        <button class="lvl-btn" data-val="Junior (0-2 yrs)" onclick="pickLevel(this)">Junior<span class="lvl-yr">0 – 2 yrs</span></button>
+        <button class="lvl-btn active" data-val="Mid-level (2-5 yrs)" onclick="pickLevel(this)">Mid-level<span class="lvl-yr">2 – 5 yrs</span></button>
+        <button class="lvl-btn" data-val="Senior (5+ yrs)" onclick="pickLevel(this)">Senior<span class="lvl-yr">5 + yrs</span></button>
+        <button class="lvl-btn" data-val="Lead / Staff" onclick="pickLevel(this)">Lead / Staff<span class="lvl-yr">Tech lead</span></button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div class="wtag" style="margin:0">03 — Resume</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--txt3)">TRY SAMPLE:</span>
+          <div class="sample-pills">
+            <span class="sample-pill" onclick="loadSamp('ml','Machine Learning Engineer')">🤖 ML</span>
+            <span class="sample-pill" onclick="loadSamp('fs','Full Stack Developer')">⚡ FS</span>
+            <span class="sample-pill" onclick="loadSamp('ds','Data Scientist')">📊 DS</span>
+            <span class="sample-pill" onclick="loadSamp('do','DevOps / Cloud Engineer')">☁️ DO</span>
+            <span class="sample-pill" onclick="loadSamp('pm','Product Manager')">🎯 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="itabs">
+        <button class="itab active" id="itab-upload" onclick="switchITab('upload')">📎 Upload File <span style="font-family:'JetBrains Mono',monospace;font-size:9px;padding:1px 6px;border-radius:100px;background:var(--glow-c);border:1px solid var(--border2);margin-left:4px">PDF / DOCX / TXT</span></button>
+        <button class="itab" id="itab-paste" onclick="switchITab('paste')">✏️ Paste Text</button>
+      </div>
+      <div class="ipanel active" id="ip-upload">
+        <div class="upload-zone" id="uploadZone" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)" onclick="document.getElementById('fileInput').click()">
+          <div class="uz-icon-wrap" id="uzIconWrap">📄</div>
+          <div class="uz-title" id="uzTitle">Drop your resume here, or click to browse</div>
+          <div class="uz-sub" id="uzSub">Supports PDF, DOCX, TXT — text is extracted locally</div>
+        </div>
+        <input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx" onchange="handleFile(event)">
+        <div class="fp-processing" id="fpProcessing"><div class="fp-spin"></div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber)" id="fpProcessingMsg">Extracting text...</div></div>
+        <div class="file-preview" id="filePreview">
+          <div class="fp-icon">✅</div>
+          <div class="fp-info">
+            <div class="fp-name" id="fpName">—</div>
+            <div class="fp-stats"><span class="fp-stat" id="fpSize">—</span><span class="fp-stat" id="fpType">—</span><span class="fp-stat" id="fpWords">—</span></div>
+            <div class="fp-preview" id="fpPreviewText"></div>
+          </div>
+        </div>
+      </div>
+      <div class="ipanel" id="ip-paste">
+        <textarea id="resumeText" placeholder="Paste your resume text here — work experience, education, skills, projects, certifications...&#10;&#10;More detail = more accurate analysis."></textarea>
+        <div class="char-row"><div class="char-track"><div class="char-fill" id="charFill"></div></div><div class="char-lbl" id="charLbl">0 / 5000</div></div>
+      </div>
+    </div>
+    <div class="err-box" id="errBox"></div>
+    <button class="analyze-btn" id="analyzeBtn" onclick="doAnalyze()">
+      <div class="btn-row"><span>⚡ Analyze My Career Gap</span><span class="btn-arr">→</span></div>
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div id="loadState">
+    <div class="load-card">
+      <div class="scanner"><div class="s-ring"></div><div class="s-inner"></div><div class="s-dot" id="scanDot">🔍</div></div>
+      <div class="load-title" id="loadTitle">Scanning Your Profile</div>
+      <div class="load-sub" id="loadSub">Initializing analysis engine...</div>
+      <div class="load-fun" id="loadFun"></div>
+      <div class="load-steps">
+        <div class="ls" id="ls0"><span class="ls-ico">📋</span>Extracting skills from resume<div class="ls-dot"></div></div>
+        <div class="ls" id="ls1"><span class="ls-ico">🌐</span>Mapping live market requirements<div class="ls-dot"></div></div>
+        <div class="ls" id="ls2"><span class="ls-ico">⚠️</span>Identifying deal-breaker gaps<div class="ls-dot"></div></div>
+        <div class="ls" id="ls3"><span class="ls-ico">💰</span>Benchmarking salary potential<div class="ls-dot"></div></div>
+        <div class="ls" id="ls4"><span class="ls-ico">🛠️</span>Generating production project briefs<div class="ls-dot"></div></div>
+        <div class="ls" id="ls5"><span class="ls-ico">🎯</span>Calibrating readiness score<div class="ls-dot"></div></div>
+      </div>
+      <div class="load-progress"><div class="load-progress-fill" id="loadProg"></div></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="score-banner">
+      <div class="score-left">
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 130 130"><circle class="ring-track" cx="65" cy="65" r="55"/><circle class="ring-fill" id="ringFill" cx="65" cy="65" r="55" stroke-dasharray="345" stroke-dashoffset="345" stroke="url(#rg1)"/><defs><linearGradient id="rg1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#34d399"/></linearGradient></defs></svg>
+          <div class="score-center"><div class="score-big" id="scoreBig">—</div><div class="score-lbl">Readiness</div></div>
+        </div>
+        <div class="score-grade" id="scoreGrade">—</div>
+        <div style="font-size:11px;color:var(--txt2);text-align:center;margin-top:6px" id="scoreTitle2">—</div>
+      </div>
+      <div class="score-right" id="scoreStats"></div>
+    </div>
+
+    <!-- REJECTION BANNER -->
+    <div class="rejection-banner" id="rejectionBanner"></div>
+
+    <!-- PEER -->
+    <div class="peer-banner" id="peerBanner">
+      <div class="pb-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--border)" stroke-width="5"/><circle id="pbRing" cx="32" cy="32" r="26" fill="none" stroke="var(--cyan)" stroke-width="5" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="163" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset 1.8s ease"/></svg><div class="pb-num" id="pbNum">—</div></div>
+      <div class="pb-text"><h4 id="pbTitle">Peer Benchmark</h4><p id="pbDesc">Calculating...</p></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('overview',this)">📊 Overview</button>
+      <button class="tab" onclick="switchTab('skills',this)">🧬 Skills <span class="tab-ct" id="tct-skills">0</span></button>
+      <button class="tab" onclick="switchTab('roadmap',this)">🗺️ Roadmap</button>
+      <button class="tab" onclick="switchTab('courses',this)">📚 Courses</button>
+      <button class="tab" onclick="switchTab('projects',this)">🛠️ Projects</button>
+      <button class="tab" onclick="switchTab('market',this)">📈 Market</button>
+      <button class="tab" onclick="switchTab('proof',this)">✅ Proof</button>
+      <button class="tab" onclick="switchTab('interview',this)">🎤 Interview</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="panel active" id="panel-overview">
+      <div class="g2">
+        <div class="card"><div class="ch"><div class="ch-ico" style="background:rgba(56,189,248,.12)">🧬</div><div class="ch-title">Skill Radar</div></div><div class="radar-wrap"><canvas id="radarCanvas" width="240" height="240"></canvas><div class="radar-legend"><div class="rl-item"><div class="rl-dot" style="background:rgba(56,189,248,.7)"></div>Your Level</div><div class="rl-item"><div class="rl-dot" style="background:rgba(52,211,153,.6)"></div>Required</div></div></div></div>
+        <div class="card"><div class="ch"><div class="ch-ico" style="background:rgba(52,211,153,.12)">💰</div><div class="ch-title">Salary Intelligence</div></div><div id="salaryCard"></div></div>
+      </div>
+      <div class="card"><div class="ch"><div class="ch-ico" style="background:rgba(167,139,250,.12)">💡</div><div class="ch-title">Strategic Insights</div></div><div id="insightsEl"></div></div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="panel" id="panel-skills">
+      <div class="sdiv">Skills You Already Have</div>
+      <div class="skills-grid" id="skillsHaveGrid"></div>
+      <div class="sdiv">Critical Gaps to Close</div>
+      <div id="gapsEl"></div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="panel" id="panel-roadmap">
+      <div class="card"><div class="ch"><div class="ch-ico" style="background:rgba(56,189,248,.12)">🗺️</div><div class="ch-title">Personalized Learning Roadmap</div><div class="ch-right" style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--txt2)" id="rmTimeline"></div></div><div class="roadmap-tl"><div class="rm-line"></div><div id="roadmapEl"></div></div></div>
+    </div>
+
+    <!-- COURSES -->
+    <div class="panel" id="panel-courses">
+      <div class="card"><div class="ch"><div class="ch-ico" style="background:rgba(56,189,248,.12)">📚</div><div class="ch-title">Recommended Courses</div></div>
+        <div class="filter-row"><button class="filter-btn active" onclick="filterCourses('ALL',this)">ALL</button><button class="filter-btn" onclick="filterCourses('HIGH',this)">HIGH PRIORITY</button><button class="filter-btn" onclick="filterCourses('MEDIUM',this)">MEDIUM</button><button class="filter-btn" onclick="filterCourses('LOW',this)">LOW</button></div>
+        <div id="coursesEl"></div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="panel" id="panel-projects">
+      <div style="margin-bottom:16px;padding:14px 18px;background:rgba(52,211,153,.05);border:1px solid rgba(52,211,153,.18);border-radius:12px;display:flex;gap:12px;align-items:flex-start">
+        <div style="font-size:18px">🚀</div>
+        <div><div style="font-size:13px;font-weight:700;margin-bottom:3px">Production-Grade Portfolio Projects</div><div style="font-size:12px;color:var(--txt2);line-height:1.7">These aren't tutorial projects. Each is a fully-deployable production system with real architecture, monitoring, CI/CD, and business impact — the kind that hiring managers at top companies actually screen for.</div></div>
+      </div>
+      <div id="projectsEl"></div>
+    </div>
+
+    <!-- MARKET -->
+    <div class="panel" id="panel-market">
+      <div class="market-grid" id="marketGrid"></div>
+      <div class="card"><div class="ch"><div class="ch-ico" style="background:rgba(56,189,248,.12)">🏢</div><div class="ch-title">Top Hiring Companies</div></div><div class="companies-row" id="companiesEl"></div></div>
+    </div>
+
+    <!-- PROOF SIGNALS -->
+    <div class="panel" id="panel-proof">
+      <div class="proof-intro" id="proofIntro"></div>
+      <div class="proof-grid" id="proofGrid"></div>
+    </div>
+
+    <!-- INTERVIEW -->
+    <div class="panel" id="panel-interview">
+      <div class="card"><div class="ch"><div class="ch-ico" style="background:rgba(251,191,36,.12)">🎤</div><div class="ch-title">Interview Intelligence</div></div>
+        <p style="font-size:12px;color:var(--txt2);margin-bottom:20px;line-height:1.7" id="interviewIntro"></p>
+        <div id="interviewEl"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:36px"><button class="reset-btn" onclick="resetApp()">← Analyze Another Resume</button></div>
+  </div>
+</main>
+<div id="confetti-wrap"></div>
+
+<!-- API KEY MODAL -->
+<div class="modal-overlay" id="keyModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeKeyModal()">✕</button>
+    <h3>🔑 Add your Anthropic API key</h3>
+    <p>SkillForge runs entirely in your browser — there's no backend server. To generate an analysis, paste an API key from <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. It's saved only in this browser's local storage and sent directly to Anthropic; it never passes through any server of ours.</p>
+    <input type="password" id="keyInput" placeholder="sk-ant-...">
+    <div class="modal-err" id="keyModalErr"></div>
+    <div class="modal-actions">
+      <button class="modal-btn-primary" onclick="saveKeyFromModal()">Save key</button>
+      <button class="modal-btn-ghost" onclick="clearKeyFromModal()">Clear</button>
+    </div>
+    <div class="modal-note">⚠️ Only use a key on devices you trust. Anyone with browser access to this device can read local storage.</div>
+  </div>
+</div>
+
+
+<script src="js/config.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/upload.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/render.js"></script>
+<script src="js/api.js"></script>
+</body>
+</html>

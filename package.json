@@ -1,0 +1,24 @@
+{
+  "name": "skillforge",
+  "version": "1.0.0",
+  "description": "Upload a resume, pick a target role, and get an honest AI-generated skill-gap analysis with a week-by-week roadmap.",
+  "private": true,
+  "license": "MIT",
+  "author": "Pallab Chakraborty",
+  "homepage": "https://pallab-chakraborty.github.io/JobSkillAnalysis/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pallab-Chakraborty/JobSkillAnalysis.git"
+  },
+  "scripts": {
+    "start": "npx http-server . -p 8000 -c-1",
+    "serve": "npx http-server . -p 8000 -c-1"
+  },
+  "keywords": [
+    "career",
+    "resume",
+    "skill-gap-analysis",
+    "claude-api",
+    "static-site"
+  ]
+}
