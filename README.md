@@ -5,7 +5,7 @@
 
 Upload a resume, pick a target role, and get an honest, AI-generated skill-gap analysis: a readiness score, the exact reasons you'd be rejected today, a week-by-week learning roadmap, production-grade portfolio project briefs, salary benchmarks, and interview prep — all in one report.
 
-**Live demo:** `https://<your-username>.github.io/JobSkillAnalysis/`
+**Live demo:** `https://<pallab-chakraborty>.github.io/JobSkillAnalysis/`
 
 ## How it works
 
